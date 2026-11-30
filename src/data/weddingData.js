@@ -200,13 +200,13 @@ export const CONTENT = {
       venueTag: "Wedding Venue",
       name: "Matangi Resort, Una",
       address: "દેલવાડા રોડ, વિજય ગેસ પંપ સામે, ગાયત્રી સ્કૂલ પાસે, દીવ રોડ, ઉના, ગુજરાત ૩૬૨૫૧૦",
-      note: "ઉના–દીવ રોડ પર આવેલા માતંગી રિસોર્ટ ખાતે ત્રણ દિવસના પ્રેમ, પરંપરા અને આનંદભર્યા ઉત્સવમાં પધારવા ભાવભર્યું આમંત્રણ.",
+      note: "ઉના–દીવ રોડ પર આવેલા માતંગી રિસોર્ટ ખાતે બે દિવસના પ્રેમ, પરંપરા અને આનંદભર્યા ઉત્સવમાં પધારવા ભાવભર્યું આમંત્રણ.",
       cta: "Google Maps પર રસ્તો જુઓ",
     },
     footer: {
       inviteLine: "આપના સ્નેહભર્યા આગમનની આતુરતાથી રાહ જોઈ રહ્યા છીએ",
       family: "ભુપતાણી પરિવાર • ઉના, ગુજરાત",
-      note: "જીલ અને ધ્રુવ • ૨૨–૨૪ જાન્યુઆરી ૨૦૨૭",
+      note: "જીલ અને ધ્રુવ • ૨૩–૨૪ જાન્યુઆરી ૨૦૨૭",
     },
     controls: {
       musicOn: "Music On",
@@ -402,13 +402,13 @@ export const CONTENT = {
       venueTag: "Wedding Venue",
       name: "Matangi Resort, Una",
       address: "Delwada Road, Opp. Vijay Gas Pump, Near Gayatri School, Diu Road, Una, Gujarat 362510",
-      note: "Join us at Matangi Resort on Una–Diu Road as our families gather to celebrate three days of love, rituals, and joy.",
+      note: "Join us at Matangi Resort on Una–Diu Road as our families gather to celebrate two days of love, rituals, and joy.",
       cta: "Get Directions on Google Maps",
     },
     footer: {
       inviteLine: "We can't wait to celebrate with you",
       family: "Bhuptani Family • Una, Gujarat",
-      note: "Jeel & Dhruv • 22–24 January 2027",
+      note: "Jeel & Dhruv • 23–24 January 2027",
     },
     controls: {
       musicOn: "Music On",

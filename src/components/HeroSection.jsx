@@ -82,7 +82,7 @@ export default function HeroSection({ lang }) {
           </motion.p>
 
           <div className="blush-couple-block">
-            <motion.div {...fadeUp(1.6)}>
+            <motion.div className="blush-person-row" {...fadeUp(1.6)}>
               <h1 className="blush-couple-name">
                 {t.hero.daughterPrefix ? `${t.hero.daughterPrefix} ` : ""}
                 {t.couple.bride}
@@ -96,7 +96,7 @@ export default function HeroSection({ lang }) {
               {t.hero.with}
             </motion.span>
 
-            <motion.div {...fadeUp(2.35)}>
+            <motion.div className="blush-person-row" {...fadeUp(2.35)}>
               <h2 className="blush-couple-name">
                 {t.hero.sonPrefix ? `${t.hero.sonPrefix} ` : ""}
                 {t.couple.groom}

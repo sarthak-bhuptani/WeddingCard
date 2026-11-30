@@ -432,9 +432,10 @@ body {
 .palace-arch-inner {
   position: relative;
   z-index: 4;
-  width: min(82vw, 440px);
+  width: 100%;
+  max-width: 440px;
   margin: auto;
-  padding: 58px 18px 66px;
+  padding: 58px 28px 66px;
   text-align: center;
 }
 
@@ -467,17 +468,28 @@ body {
 .blush-invite-lead {
   font-family: var(--font-serif);
   font-size: clamp(0.92rem, 2.8vw, 1.05rem);
-  line-height: 1.55;
+  line-height: 1.6;
   color: #5c464a;
-  margin-bottom: 18px;
+  max-width: 350px;
+  margin: 0 auto 20px;
+  text-align: center;
 }
 
 .blush-couple-block {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  width: 100%;
+  gap: 6px;
   margin-bottom: 22px;
+}
+
+.blush-person-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .blush-couple-name {
@@ -485,13 +497,19 @@ body {
   font-size: clamp(2.8rem, 10vw, 4rem);
   font-weight: 400;
   color: #a84654;
-  line-height: 1.05;
+  line-height: 1.25;
+  padding: 0 6px 6px;
+  margin-bottom: 4px;
+  text-align: center;
 }
 
 .blush-parents-line {
   font-family: var(--font-serif);
   font-size: 0.88rem;
+  line-height: 1.5;
   color: #6b5458;
+  text-align: center;
+  width: 100%;
   margin-bottom: 8px;
 }
 
@@ -702,11 +720,20 @@ body {
   flex-direction: column;
   gap: 28px;
   align-items: center;
+  width: 100%;
+}
+
+.couple-cards-col > div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .couple-profile-card {
   width: 100%;
   max-width: 420px;
+  margin: 0 auto;
+  padding: 0 8px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -779,10 +806,13 @@ body {
 .profile-bio {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.55;
   color: #5c464a;
-  max-width: 340px;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .story-timeline {
@@ -1622,9 +1652,11 @@ body {
 
 .tilt3d-perspective {
   perspective: 1100px;
+  width: 100%;
 }
 
 .tilt3d-surface {
+  width: 100%;
   will-change: transform;
   transform-style: preserve-3d;
 }

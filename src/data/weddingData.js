@@ -134,7 +134,7 @@ export const CONTENT = {
     family: {
       eyebrow: "WITH FAMILY BLESSINGS",
       title: "The Bhuptani Family",
-      image: "/family.jpg",
+      image: "/WhatsApp Image 2026-11-30 at 5.28.27 PM.jpeg",
       caption: "સમસ્ત ભુપતાણી પરિવાર તરફથી સ્નેહભર્યું આમંત્રણ.",
     },
     events: {
@@ -336,7 +336,7 @@ export const CONTENT = {
     family: {
       eyebrow: "WITH FAMILY BLESSINGS",
       title: "The Bhuptani Family",
-      image: "/family.jpg",
+      image: "/WhatsApp Image 2026-11-30 at 5.28.27 PM.jpeg",
       caption: "Warmest invitation and heartfelt blessings from The Bhuptani Family.",
     },
     events: {

@@ -32,7 +32,7 @@ export default function FamilyBlessings({ lang }) {
             <div className="family-photo-frame">
               {!imgError && t.image ? (
                 <img
-                  src={t.image}
+                  src={encodeURI(t.image)}
                   alt={t.title}
                   className="family-photo-img"
                   loading="lazy"

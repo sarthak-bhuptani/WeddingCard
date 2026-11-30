@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { WEDDING_DATA } from "../data/weddingData";
+import ScratchSaveDate from "./ScratchSaveDate";
 
 function getTimeRemaining(targetISO) {
   const diff = Math.max(0, new Date(targetISO).getTime() - Date.now());
@@ -13,16 +14,16 @@ function getTimeRemaining(targetISO) {
 }
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 18 },
+  initial: { opacity: 0, y: 14 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
 export default function HeroSection() {
   const [countdown, setCountdown] = useState(() =>
     getTimeRemaining(WEDDING_DATA.dateISO)
   );
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [isDateRevealed, setIsDateRevealed] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -31,208 +32,102 @@ export default function HeroSection() {
     return () => clearInterval(timer);
   }, []);
 
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -y * 7, ry: x * 9 });
-  };
-
-  const handleMouseLeave = () => setTilt({ rx: 0, ry: 0 });
-
   return (
-    <motion.header
-      className="hero-section full-screen-hero"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.7 }}
-    >
-      {/* 3D Depth Stage */}
-      <div
-        className="hero-3d-stage"
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-        }}
+    <header className="blush-hero-wrap">
+      {/* Full-Screen Painted Rajasthani Palace Archway */}
+      <motion.div
+        className="palace-arch-screen"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.75 }}
       >
-        {/* Slowly Rotating 3D Golden Orbit Halo behind Names */}
-        <div className="hero-3d-halo" aria-hidden="true" />
+        <img
+          src="/palace-arch-bg.jpg"
+          alt=""
+          className="palace-arch-bg-img"
+          aria-hidden="true"
+        />
 
-        {/* Top Sacred Mandala */}
-        <div className="hero-top-mandala" aria-hidden="true">
-          <svg viewBox="0 0 220 110" className="top-mandala-svg">
-            <circle
-              cx="110"
-              cy="0"
-              r="84"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeDasharray="3 5"
+        {/* Center Watercolor Ganesha & Invitation Copy */}
+        <div className="palace-arch-inner">
+          <motion.div
+            className="ganesh-emblem-lg"
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+            transition={{
+              opacity: { duration: 0.7, delay: 0.1 },
+              scale: { duration: 0.7, delay: 0.1 },
+              y: { duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
+            }}
+          >
+            <img
+              src="/ganesha-crest.jpg"
+              alt="Shree Ganesh"
+              className="ganesh-crest-img"
             />
-            <circle
-              cx="110"
-              cy="0"
-              r="62"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.1"
-            />
-            {Array.from({ length: 12 }).map((_, i) => (
-              <ellipse
-                key={i}
-                cx="110"
-                cy="54"
-                rx="6.5"
-                ry="15"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.9"
-                transform={`rotate(${(i - 5.5) * 16} 110 0)`}
-              />
-            ))}
-          </svg>
+          </motion.div>
+
+          <motion.p className="blush-shloka" {...fadeUp(0.18)}>
+            || Shree Ganeshaya Namah ||
+          </motion.p>
+
+          <motion.p className="blush-invite-lead" {...fadeUp(0.25)}>
+            We cordially invite you to witness the beginning of our forever
+            <br />
+            and celebrate the wedding ceremony of
+          </motion.p>
+
+          <motion.div className="blush-couple-block" {...fadeUp(0.34)}>
+            <h1 className="blush-couple-name">{WEDDING_DATA.couple.bride}</h1>
+            <p className="blush-parents-line">
+              D/o {WEDDING_DATA.parents.brideParents}
+            </p>
+
+            <span className="blush-with">with</span>
+
+            <h2 className="blush-couple-name">{WEDDING_DATA.couple.groom}</h2>
+            <p className="blush-parents-line">
+              S/o {WEDDING_DATA.parents.groomParents}
+            </p>
+          </motion.div>
         </div>
+      </motion.div>
 
-        <motion.p className="hero-ganesh-en" {...fadeUp(0.1)}>
-          SHRI GANESHAYA NAMAH
-        </motion.p>
+      {/* Save The Date Scratch Card → Reveals Date & Countdown */}
+      <motion.div className="save-date-band" {...fadeUp(0.45)}>
+        <ScratchSaveDate onReveal={() => setIsDateRevealed(true)} />
 
-        <motion.p className="hero-family-invite" {...fadeUp(0.2)}>
-          <span className="parents-highlight">
-            {WEDDING_DATA.parents.brideParents}
-          </span>
-          <br />
-          cordially invite you to the wedding of
-        </motion.p>
-
-        {/* Elevated 3D Layer Couple Names */}
-        <motion.h1
-          className="hero-stacked-names hero-layer-front"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="script-name shimmer-gold">
-            {WEDDING_DATA.couple.bride}
-          </span>
-          <span className="script-amp">&amp;</span>
-          <span className="script-name shimmer-gold">
-            {WEDDING_DATA.couple.groom}
-          </span>
-        </motion.h1>
-
-        <motion.p className="hero-groom-parents" {...fadeUp(0.4)}>
-          S/o {WEDDING_DATA.parents.groomParents}
-        </motion.p>
-
-        {/* Minimal Gold Divider */}
-        <motion.div
-          className="hero-gold-divider"
-          aria-hidden="true"
-          {...fadeUp(0.48)}
-        >
-          <span className="div-line" />
-          <i className="div-diamond" />
-          <span className="div-line" />
-        </motion.div>
-
-        {/* Clean Minimal Date & Venue */}
-        <motion.div className="minimal-date-block" {...fadeUp(0.56)}>
-          <p className="minimal-date-main">{WEDDING_DATA.displayDate}</p>
-          <p className="minimal-venue-sub">{WEDDING_DATA.city}</p>
-        </motion.div>
-
-        {/* Sleek 3D-Lifted Inline Countdown Strip */}
-        <motion.div
-          className="minimal-countdown-strip hero-layer-mid"
-          aria-label="Wedding Countdown"
-          {...fadeUp(0.66)}
-        >
-          {[
-            { label: "Days", value: countdown.days },
-            { label: "Hrs", value: countdown.hours },
-            { label: "Min", value: countdown.mins },
-            { label: "Sec", value: countdown.secs },
-          ].map((item) => (
-            <div className="strip-unit" key={item.label}>
-              <span className="strip-num">{item.value}</span>
-              <span className="strip-lbl">{item.label}</span>
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Transparent Engraved Gold Kalash & Lotus Crest (Zero Box!) */}
-        <motion.div
-          className="hero-kalash-crest"
-          aria-hidden="true"
-          {...fadeUp(0.76)}
-        >
-          <svg viewBox="0 0 280 120" className="kalash-crest-svg">
-            <defs>
-              <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#9c7228" />
-                <stop offset="50%" stopColor="#f5e2b8" />
-                <stop offset="100%" stopColor="#9c7228" />
-              </linearGradient>
-            </defs>
-            {/* Ornamental Floral Swirl Base */}
-            <motion.path
-              d="M20,96 Q80,68 140,96 Q200,68 260,96"
-              fill="none"
-              stroke="url(#crestGold)"
-              strokeWidth="1.2"
-              initial={{ pathLength: 0, opacity: 0.2 }}
-              animate={{ pathLength: 1, opacity: 0.85 }}
-              transition={{ duration: 1.6, ease: "easeInOut" }}
-            />
-            <path
-              d="M50,104 Q95,86 140,104 Q185,86 230,104"
-              fill="none"
-              stroke="url(#crestGold)"
-              strokeWidth="0.9"
-              opacity="0.55"
-            />
-            {/* Sacred Mangal Kalash */}
-            <path
-              d="M124,54 C116,66 118,86 140,88 C162,86 164,66 156,54 Z"
-              fill="rgba(212, 180, 117, 0.1)"
-              stroke="url(#crestGold)"
-              strokeWidth="1.4"
-            />
-            <path
-              d="M126,54 Q140,48 154,54"
-              fill="none"
-              stroke="url(#crestGold)"
-              strokeWidth="1.3"
-            />
-            {/* Coconut & Mango Leaves */}
-            <ellipse
-              cx="140"
-              cy="43"
-              rx="9"
-              ry="11"
-              fill="rgba(212, 180, 117, 0.14)"
-              stroke="url(#crestGold)"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M132,48 Q116,38 112,48 Q122,52 132,50 M148,48 Q164,38 168,48 Q158,52 148,50"
-              fill="none"
-              stroke="url(#crestGold)"
-              strokeWidth="1.15"
-            />
-            {/* Lotus Petals flanking Kalash */}
-            <path
-              d="M116,84 Q96,70 86,84 Q102,90 116,84 Z M164,84 Q184,70 194,84 Q178,90 164,84 Z"
-              fill="rgba(212, 180, 117, 0.08)"
-              stroke="url(#crestGold)"
-              strokeWidth="1.1"
-            />
-          </svg>
-        </motion.div>
-      </div>
-    </motion.header>
+        <AnimatePresence>
+          {isDateRevealed && (
+            <motion.div
+              className="square-countdown-grid"
+              aria-label="Wedding Countdown"
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {[
+                { label: "DAYS", value: countdown.days },
+                { label: "HOURS", value: countdown.hours },
+                { label: "MINUTES", value: countdown.mins },
+                { label: "SECONDS", value: countdown.secs },
+              ].map((item, idx) => (
+                <motion.div
+                  className="square-count-card"
+                  key={item.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                >
+                  <div className="count-light-sheen" aria-hidden="true" />
+                  <span className="sq-num">{item.value}</span>
+                  <span className="sq-lbl">{item.label}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </header>
   );
 }

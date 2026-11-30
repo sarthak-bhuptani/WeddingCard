@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { WEDDING_DATA } from "../data/weddingData";
+import { getContent } from "../data/weddingData";
 import Tilt3D from "./Tilt3D";
 
-export default function OurStory() {
+export default function OurStory({ lang }) {
+  const t = getContent(lang).story;
+
   return (
     <section className="inner-section" aria-label="Our Love Story">
       <motion.div
@@ -12,12 +14,12 @@ export default function OurStory() {
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65 }}
       >
-        <h2 className="blush-script-title">Our Love Story</h2>
+        <h2 className="blush-script-title">{t.title}</h2>
         <span className="mini-diamond" aria-hidden="true" />
       </motion.div>
 
       <div className="story-timeline">
-        {WEDDING_DATA.storyMilestones.map((item, idx) => (
+        {t.milestones.map((item, idx) => (
           <motion.div
             key={item.id}
             className="timeline-item"

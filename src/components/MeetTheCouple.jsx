@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { WEDDING_DATA } from "../data/weddingData";
+import { getContent } from "../data/weddingData";
 import Tilt3D from "./Tilt3D";
 
-export default function MeetTheCouple() {
+export default function MeetTheCouple({ lang }) {
+  const t = getContent(lang).meetCouple;
+
   return (
     <section className="inner-section" aria-label="Meet the Couple">
       <motion.div
@@ -12,14 +14,14 @@ export default function MeetTheCouple() {
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65 }}
       >
-        <h2 className="blush-script-title">Meet the Couple</h2>
+        <h2 className="blush-script-title">{t.title}</h2>
         <span className="mini-diamond" aria-hidden="true" />
       </motion.div>
 
       <div className="couple-cards-col">
-        {WEDDING_DATA.coupleProfiles.map((person, idx) => (
+        {t.profiles.map((person, idx) => (
           <motion.div
-            key={person.name}
+            key={person.role}
             initial={{ opacity: 0, y: 26, rotateX: 8 }}
             whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -28,10 +30,20 @@ export default function MeetTheCouple() {
             <Tilt3D maxTilt={7}>
               <article className="couple-profile-card">
                 <div className="profile-photo-frame tilt3d-pop">
-                  <div className="profile-avatar-placeholder">
-                    <span className="avatar-initial">{person.initials}</span>
-                    <span className="avatar-sub">{person.name}</span>
-                  </div>
+                  {person.image ? (
+                    <img
+                      src={encodeURI(person.image)}
+                      alt={person.name}
+                      className="profile-photo-img"
+                      style={person.position ? { objectPosition: person.position } : undefined}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="profile-avatar-placeholder">
+                      <span className="avatar-initial">{person.initials}</span>
+                      <span className="avatar-sub">{person.name}</span>
+                    </div>
+                  )}
                 </div>
                 <span className="profile-role">{person.role}</span>
                 <h3 className="profile-name">{person.name}</h3>

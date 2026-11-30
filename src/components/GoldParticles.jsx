@@ -6,6 +6,19 @@ const SPARK_COLORS = [
   "232, 178, 130", // Rose Gold Amber
 ];
 
+function drawGlowSpark(ctx, x, y, radius, rgb, alpha) {
+  // Fast concentric glow without expensive CPU shadowBlur
+  ctx.beginPath();
+  ctx.arc(x, y, radius * 2.4, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(${rgb}, ${alpha * 0.22})`;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+  ctx.fill();
+}
+
 export default function GoldParticles({ burstTrigger, isOpened }) {
   const canvasRef = useRef(null);
   const particlesRef = useRef([]);
@@ -24,7 +37,7 @@ export default function GoldParticles({ burstTrigger, isOpened }) {
     window.addEventListener("resize", resize);
 
     let animId;
-    const animate = () => {
+    const animate = (now) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // 1. Burst light sparks (triggered on opening)
@@ -34,7 +47,7 @@ export default function GoldParticles({ burstTrigger, isOpened }) {
         p.x += p.vx;
         p.y += p.vy;
         p.vx *= 0.985;
-        p.vy += 0.032;
+        p.vy += 0.03;
         p.alpha -= p.decay;
 
         if (p.alpha <= 0) {
@@ -42,17 +55,8 @@ export default function GoldParticles({ burstTrigger, isOpened }) {
           continue;
         }
 
-        const flicker = 0.72 + 0.28 * Math.sin(Date.now() * 0.02 + p.phase);
-        const a = Math.max(0, p.alpha * flicker);
-
-        ctx.save();
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = `rgba(${p.rgb}, ${a})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.rgb}, ${a})`;
-        ctx.fill();
-        ctx.restore();
+        const flicker = 0.78 + 0.22 * Math.sin(now * 0.018 + p.phase);
+        drawGlowSpark(ctx, p.x, p.y, p.radius, p.rgb, Math.max(0, p.alpha * flicker));
       }
 
       // 2. Gentle ambient twinkling light sparks after opening
@@ -60,28 +64,21 @@ export default function GoldParticles({ burstTrigger, isOpened }) {
       for (let i = 0; i < ambient.length; i++) {
         const s = ambient[i];
         s.y -= s.speedY;
-        s.x += Math.sin(Date.now() * 0.0015 + s.phase) * 0.25;
+        s.x += Math.sin(now * 0.0012 + s.phase) * 0.22;
 
         if (s.y < -12) {
           s.y = canvas.height + 12;
           s.x = Math.random() * canvas.width;
         }
 
-        const twinkle = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(Date.now() * 0.003 + s.phase));
-        ctx.save();
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = `rgba(${s.rgb}, ${twinkle})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.rgb}, ${twinkle})`;
-        ctx.fill();
-        ctx.restore();
+        const twinkle = 0.24 + 0.52 * (0.5 + 0.5 * Math.sin(now * 0.0028 + s.phase));
+        drawGlowSpark(ctx, s.x, s.y, s.radius, s.rgb, twinkle);
       }
 
       animId = requestAnimationFrame(animate);
     };
 
-    animate();
+    animId = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(animId);
@@ -93,17 +90,17 @@ export default function GoldParticles({ burstTrigger, isOpened }) {
   useEffect(() => {
     if (!burstTrigger || !canvasRef.current) return;
     const canvas = canvasRef.current;
-    for (let i = 0; i < 85; i++) {
+    for (let i = 0; i < 65; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 1.4 + Math.random() * 5.2;
+      const speed = 1.4 + Math.random() * 4.8;
       particlesRef.current.push({
         x: canvas.width / 2,
         y: canvas.height / 2,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.4,
-        radius: 1.3 + Math.random() * 2.6,
-        alpha: 0.95,
-        decay: 0.011 + Math.random() * 0.006,
+        vy: Math.sin(angle) * speed - 1.3,
+        radius: 1.3 + Math.random() * 2.4,
+        alpha: 0.92,
+        decay: 0.012 + Math.random() * 0.006,
         phase: Math.random() * Math.PI * 2,
         rgb: SPARK_COLORS[i % SPARK_COLORS.length],
       });
@@ -117,11 +114,11 @@ export default function GoldParticles({ burstTrigger, isOpened }) {
       return;
     }
     const canvas = canvasRef.current;
-    ambientRef.current = Array.from({ length: 22 }, (_, i) => ({
+    ambientRef.current = Array.from({ length: 18 }, (_, i) => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      speedY: 0.18 + Math.random() * 0.32,
-      radius: 1.2 + Math.random() * 1.9,
+      speedY: 0.16 + Math.random() * 0.28,
+      radius: 1.2 + Math.random() * 1.8,
       phase: Math.random() * Math.PI * 2,
       rgb: SPARK_COLORS[i % SPARK_COLORS.length],
     }));

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, MapPin, Shirt } from "lucide-react";
-import { WEDDING_DATA } from "../data/weddingData";
+import { getContent } from "../data/weddingData";
 
 const EVENT_MOODS = {
   mehndi: "mood-sage",
@@ -11,8 +11,9 @@ const EVENT_MOODS = {
   vivah: "mood-rose",
 };
 
-export default function EventsSection() {
+export default function EventsSection({ lang }) {
   const [openId, setOpenId] = useState("vivah");
+  const t = getContent(lang).events;
 
   const toggleEvent = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -28,14 +29,14 @@ export default function EventsSection() {
       transition={{ duration: 0.65 }}
     >
       <div className="inner-section-head">
-        <span className="schedule-eyebrow">CELEBRATION SCHEDULE</span>
-        <h2 className="blush-script-title">Wedding Festivities</h2>
+        <span className="schedule-eyebrow">{t.eyebrow}</span>
+        <h2 className="blush-script-title">{t.title}</h2>
         <span className="mini-diamond" aria-hidden="true" />
       </div>
 
       {/* Interactive Color-Coded Accordion Passes */}
       <div className="accordion-schedule">
-        {WEDDING_DATA.events.map((ev, idx) => {
+        {t.items.map((ev, idx) => {
           const isOpen = openId === ev.id;
           const moodClass = EVENT_MOODS[ev.id] || "mood-champagne";
           return (
@@ -95,7 +96,7 @@ export default function EventsSection() {
                           className="acc-map-link"
                         >
                           <MapPin size={14} aria-hidden="true" />
-                          <span>Directions</span>
+                          <span>{t.directions}</span>
                         </a>
                       </div>
                     </div>

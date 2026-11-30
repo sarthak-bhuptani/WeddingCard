@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { WEDDING_DATA } from "../data/weddingData";
+import { WEDDING_DATA, getContent } from "../data/weddingData";
 import ScratchSaveDate from "./ScratchSaveDate";
 
 function getTimeRemaining(targetISO) {
@@ -14,16 +14,17 @@ function getTimeRemaining(targetISO) {
 }
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 14 },
+  initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
-export default function HeroSection() {
+export default function HeroSection({ lang }) {
   const [countdown, setCountdown] = useState(() =>
     getTimeRemaining(WEDDING_DATA.dateISO)
   );
   const [isDateRevealed, setIsDateRevealed] = useState(false);
+  const t = getContent(lang);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -52,12 +53,12 @@ export default function HeroSection() {
         <div className="palace-arch-inner">
           <motion.div
             className="ganesh-emblem-lg"
-            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            initial={{ opacity: 0, y: 16, scale: 0.92 }}
             animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
             transition={{
-              opacity: { duration: 0.7, delay: 0.1 },
-              scale: { duration: 0.7, delay: 0.1 },
-              y: { duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
+              opacity: { duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] },
+              y: { duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1.25 },
             }}
           >
             <img
@@ -67,35 +68,50 @@ export default function HeroSection() {
             />
           </motion.div>
 
-          <motion.p className="blush-shloka" {...fadeUp(0.18)}>
-            || Shree Ganeshaya Namah ||
+          <motion.p className="blush-shloka" {...fadeUp(0.75)}>
+            {t.hero.shloka}
           </motion.p>
 
-          <motion.p className="blush-invite-lead" {...fadeUp(0.25)}>
-            We cordially invite you to witness the beginning of our forever
-            <br />
-            and celebrate the wedding ceremony of
+          <motion.p className="blush-invite-lead" {...fadeUp(1.15)}>
+            {t.hero.inviteLead.split("\n").map((line, i) => (
+              <span key={i}>
+                {line}
+                {i === 0 && <br />}
+              </span>
+            ))}
           </motion.p>
 
-          <motion.div className="blush-couple-block" {...fadeUp(0.34)}>
-            <h1 className="blush-couple-name">{WEDDING_DATA.couple.bride}</h1>
-            <p className="blush-parents-line">
-              D/o {WEDDING_DATA.parents.brideParents}
-            </p>
+          <div className="blush-couple-block">
+            <motion.div {...fadeUp(1.6)}>
+              <h1 className="blush-couple-name">
+                {t.hero.daughterPrefix ? `${t.hero.daughterPrefix} ` : ""}
+                {t.couple.bride}
+              </h1>
+              <p className="blush-parents-line">
+                {t.hero.daughterOf} {t.parents.brideParents}
+              </p>
+            </motion.div>
 
-            <span className="blush-with">with</span>
+            <motion.span className="blush-with" {...fadeUp(2.0)}>
+              {t.hero.with}
+            </motion.span>
 
-            <h2 className="blush-couple-name">{WEDDING_DATA.couple.groom}</h2>
-            <p className="blush-parents-line">
-              S/o {WEDDING_DATA.parents.groomParents}
-            </p>
-          </motion.div>
+            <motion.div {...fadeUp(2.35)}>
+              <h2 className="blush-couple-name">
+                {t.hero.sonPrefix ? `${t.hero.sonPrefix} ` : ""}
+                {t.couple.groom}
+              </h2>
+              <p className="blush-parents-line">
+                {t.hero.sonOf} {t.parents.groomParents}
+              </p>
+            </motion.div>
+          </div>
         </div>
       </motion.div>
 
       {/* Save The Date Scratch Card → Reveals Date & Countdown */}
-      <motion.div className="save-date-band" {...fadeUp(0.45)}>
-        <ScratchSaveDate onReveal={() => setIsDateRevealed(true)} />
+      <motion.div className="save-date-band" {...fadeUp(2.8)}>
+        <ScratchSaveDate lang={lang} onReveal={() => setIsDateRevealed(true)} />
 
         <AnimatePresence>
           {isDateRevealed && (
@@ -107,10 +123,10 @@ export default function HeroSection() {
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
               {[
-                { label: "DAYS", value: countdown.days },
-                { label: "HOURS", value: countdown.hours },
-                { label: "MINUTES", value: countdown.mins },
-                { label: "SECONDS", value: countdown.secs },
+                { label: t.hero.days, value: countdown.days },
+                { label: t.hero.hours, value: countdown.hours },
+                { label: t.hero.mins, value: countdown.mins },
+                { label: t.hero.secs, value: countdown.secs },
               ].map((item, idx) => (
                 <motion.div
                   className="square-count-card"

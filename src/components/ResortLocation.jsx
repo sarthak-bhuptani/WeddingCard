@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { MapPin, Navigation } from "lucide-react";
-import { WEDDING_DATA } from "../data/weddingData";
+import { WEDDING_DATA, getContent } from "../data/weddingData";
 import Tilt3D from "./Tilt3D";
 
-export default function ResortLocation() {
-  const { resort } = WEDDING_DATA;
+export default function ResortLocation({ lang }) {
+  const t = getContent(lang);
 
   return (
     <section
@@ -19,8 +19,8 @@ export default function ResortLocation() {
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.55 }}
       >
-        <span className="section-eyebrow">{resort.eyebrow}</span>
-        <h2 className="section-title">{resort.title}</h2>
+        <span className="section-eyebrow">{t.resort.eyebrow}</span>
+        <h2 className="section-title">{t.resort.title}</h2>
       </motion.div>
 
       <motion.div
@@ -34,34 +34,34 @@ export default function ResortLocation() {
             <div className="resort-visual-wrap">
               <img
                 src="/venue.jpg"
-                alt={resort.name}
+                alt={t.resort.name}
                 className="resort-visual-img"
                 loading="lazy"
               />
               <div className="resort-visual-overlay" aria-hidden="true" />
               <div className="resort-map-badge">
                 <MapPin size={14} aria-hidden="true" />
-                <span>{WEDDING_DATA.city}</span>
+                <span>{t.city}</span>
               </div>
               <div className="resort-visual-caption">
-                <span className="resort-visual-tag">Wedding Venue</span>
-                <p className="resort-visual-title">{resort.name}</p>
+                <span className="resort-visual-tag">{t.resort.venueTag}</span>
+                <p className="resort-visual-title">{t.resort.name}</p>
               </div>
             </div>
 
             <div className="resort-details">
-              <h3 className="resort-name">{resort.name}</h3>
-              <p className="resort-address">{resort.address}</p>
-              <p className="resort-note">{resort.note}</p>
+              <h3 className="resort-name">{t.resort.name}</h3>
+              <p className="resort-address">{t.resort.address}</p>
+              <p className="resort-note">{t.resort.note}</p>
 
               <a
-                href={resort.mapUrl}
+                href={WEDDING_DATA.resort.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="resort-map-cta"
               >
                 <Navigation size={15} aria-hidden="true" />
-                <span>Get Directions on Google Maps</span>
+                <span>{t.resort.cta}</span>
               </a>
             </div>
           </div>

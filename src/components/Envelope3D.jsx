@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { WEDDING_DATA } from "../data/weddingData";
+import { WEDDING_DATA, getContent } from "../data/weddingData";
 
-export default function Envelope3D({ onOpen, onSkip }) {
+export default function Envelope3D({ onOpen, onSkip, lang }) {
   const [isOpening, setIsOpening] = useState(false);
+  const t = getContent(lang);
 
   const handleTriggerOpen = () => {
     if (isOpening) return;
@@ -31,7 +32,7 @@ export default function Envelope3D({ onOpen, onSkip }) {
             onSkip();
           }}
         >
-          Skip →
+          {t.envelope.skip}
         </button>
       )}
 
@@ -40,8 +41,8 @@ export default function Envelope3D({ onOpen, onSkip }) {
         animate={isOpening ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <p className="env-top-shloka">{WEDDING_DATA.shloka}</p>
-        <p className="env-top-family">With Blessings • Bhuptani Family</p>
+        <p className="env-top-shloka">{t.envelope.shloka}</p>
+        <p className="env-top-family">{t.envelope.hostedBy}</p>
       </motion.div>
 
       <div className="kankotri-env-perspective">
@@ -127,13 +128,11 @@ export default function Envelope3D({ onOpen, onSkip }) {
                 alt="Shree Ganesh"
                 className="env-card-ganesh"
               />
-              <p className="env-card-kicker">SHUBH VIVAH</p>
+              <p className="env-card-kicker">{t.envelope.kicker}</p>
               <h1 className="env-card-names">
-                {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
+                {t.couple.bride} &amp; {t.couple.groom}
               </h1>
-              <p className="env-card-date">
-                24th January 2027 • {WEDDING_DATA.city}
-              </p>
+              <p className="env-card-date">{t.envelope.dateLine}</p>
             </div>
           </motion.div>
 
@@ -173,7 +172,7 @@ export default function Envelope3D({ onOpen, onSkip }) {
             : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
         }
       >
-        Tap the Seal to Open Kankotri
+        {t.envelope.tapPrompt}
       </motion.p>
     </motion.section>
   );

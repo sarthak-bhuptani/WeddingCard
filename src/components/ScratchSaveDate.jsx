@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { WEDDING_DATA } from "../data/weddingData";
+import { getContent } from "../data/weddingData";
 
-export default function ScratchSaveDate({ onReveal }) {
+export default function ScratchSaveDate({ onReveal, lang }) {
   const canvasRef = useRef(null);
   const isDrawingRef = useRef(false);
   const strokeCountRef = useRef(0);
   const [isRevealed, setIsRevealed] = useState(false);
+  const t = getContent(lang);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || isRevealed) return;
     const ctx = canvas.getContext("2d");
 
     const drawTranslucentVeil = () => {
@@ -52,14 +53,14 @@ export default function ScratchSaveDate({ onReveal }) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(
-        "SCRATCH TO REVEAL THE DATE",
+        t.scratch.canvasPrompt,
         rect.width / 2,
         rect.height / 2
       );
     };
 
     drawTranslucentVeil();
-  }, []);
+  }, [lang, isRevealed, t.scratch.canvasPrompt]);
 
   const triggerReveal = () => {
     if (isRevealed) return;
@@ -112,15 +113,15 @@ export default function ScratchSaveDate({ onReveal }) {
         {/* Animated Light Sweep Across Save-the-Date Card */}
         <div className="card-light-sweep" aria-hidden="true" />
 
-        <span className="save-date-label">SAVE THE DATE</span>
+        <span className="save-date-label">{t.scratch.label}</span>
         <motion.p
           className="save-date-script"
           animate={isRevealed ? { scale: [1, 1.05, 1] } : undefined}
           transition={{ duration: 0.6 }}
         >
-          {WEDDING_DATA.displayDate}
+          {t.scratch.displayDate}
         </motion.p>
-        <p className="save-date-venue">{WEDDING_DATA.city}</p>
+        <p className="save-date-venue">{t.city}</p>
 
         <canvas
           ref={canvasRef}
@@ -151,7 +152,7 @@ export default function ScratchSaveDate({ onReveal }) {
           className="scratch-quick-btn"
           onClick={triggerReveal}
         >
-          Scratch or tap to reveal
+          {t.scratch.quickBtn}
         </button>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { WEDDING_DATA } from "./data/weddingData";
+import { WEDDING_DATA, getContent } from "./data/weddingData";
 import { ambientAudio } from "./utils/audio";
 import GoldParticles from "./components/GoldParticles";
 import Envelope3D from "./components/Envelope3D";
@@ -8,6 +8,7 @@ import HeroSection from "./components/HeroSection";
 import MeetTheCouple from "./components/MeetTheCouple";
 import OurStory from "./components/OurStory";
 import CoupleGallery from "./components/CoupleGallery";
+import FamilyBlessings from "./components/FamilyBlessings";
 import BlessingFlipCard from "./components/BlessingFlipCard";
 import EventsSection from "./components/EventsSection";
 import ResortLocation from "./components/ResortLocation";
@@ -17,7 +18,10 @@ export default function App() {
   const [isOpened, setIsOpened] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [burstCount, setBurstCount] = useState(0);
+  const [lang, setLang] = useState("gu");
   const openTimerRef = useRef(null);
+
+  const t = getContent(lang);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -25,6 +29,10 @@ export default function App() {
     damping: 26,
     restDelta: 0.001,
   });
+
+  const handleToggleLang = () => {
+    setLang((prev) => (prev === "gu" ? "en" : "gu"));
+  };
 
   const handleOpenEnvelope = () => {
     try {
@@ -79,12 +87,15 @@ export default function App() {
         onToggleMusic={handleToggleMusic}
         showReplay={isOpened}
         onReplay={handleReplay}
+        lang={lang}
+        onToggleLang={handleToggleLang}
       />
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {!isOpened ? (
           <Envelope3D
             key="envelope-stage"
+            lang={lang}
             onOpen={handleOpenEnvelope}
             onSkip={handleSkipIntro}
           />
@@ -95,13 +106,14 @@ export default function App() {
               style={{ scaleX }}
               aria-hidden="true"
             />
-            <HeroSection />
-            <MeetTheCouple />
-            <OurStory />
-            <CoupleGallery />
-            <BlessingFlipCard />
-            <EventsSection />
-            <ResortLocation />
+            <HeroSection lang={lang} />
+            <MeetTheCouple lang={lang} />
+            <OurStory lang={lang} />
+            <CoupleGallery lang={lang} />
+            <FamilyBlessings lang={lang} />
+            <BlessingFlipCard lang={lang} onToggleLang={handleToggleLang} />
+            <EventsSection lang={lang} />
+            <ResortLocation lang={lang} />
 
             <footer className="site-footer">
               <div className="footer-card">
@@ -111,17 +123,10 @@ export default function App() {
                   <span className="footer-ornament-line" />
                 </div>
                 <p className="footer-monogram">{WEDDING_DATA.couple.initials}</p>
-                <p className="footer-invite-line">
-                  We can&apos;t wait to celebrate with you
-                </p>
+                <p className="footer-invite-line">{t.footer.inviteLine}</p>
                 <span className="footer-hashtag">{WEDDING_DATA.couple.hashtag}</span>
-                <p className="footer-family">
-                  Bhuptani Family • {WEDDING_DATA.city}
-                </p>
-                <p className="footer-note">
-                  {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom} •
-                  23–24 January 2027
-                </p>
+                <p className="footer-family">{t.footer.family}</p>
+                <p className="footer-note">{t.footer.note}</p>
               </div>
             </footer>
           </main>
